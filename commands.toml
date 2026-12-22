@@ -4,8 +4,8 @@
 #   extends = ["Object", "Writable", "Trashable", "Searchable", "Observable"]; Versioned/Cloneable only when a need shows.
 # NOT here: the list of the clocks a person sees = the settings key `clock.world` (ordered WorldClock references in the active settings profile,
 # data/settings.toml); a shared `ClockSet` collection waits for the Collection kind (card); the look = settings key `clock.look`;
-# alarm/timer/stopwatch (cards). `zone` is a text parsed into the fs-types Zone at the write (unknown zone refused; zone source
-# fs-kernel-types-time-zone) until the sheet schema has a zone basic (card).
+# alarm/timer/stopwatch (cards). `zone` is stored as TEXT and is NOT checked yet: the parse into the fs-types Zone at the write (unknown zone refused; zone source
+# fs-kernel-types-time-zone) needs a zone basic in the sheet schema or a rule (card).
 module = "clock"
 contract = "clock"
 contract_version = "0.1.0"
