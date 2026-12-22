@@ -1,0 +1,15 @@
+[package]
+name = "fs-clock-catalog"
+description = "The module fs-module-clock of FreeSynergy: its catalog (the sheet's generated data); the kind's own code follows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"

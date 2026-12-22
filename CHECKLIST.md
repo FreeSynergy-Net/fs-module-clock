@@ -1,7 +1,9 @@
 # Checklist: fs-module-clock
 
-- [ ] Look first: which existing kinds already cover it (calendar events and their alerts, planning, the JSCalendar values moving into fs-types); the clock module extends them and builds nothing twice.
-- [ ] Kinds as sheets on the object layer: Alarm (extends the shared alert/event), Timer, Stopwatch, WorldClock (a zone and a label); one Clock module, every action a workflow.
+- [x] (2026-12-22) Look first: which existing kinds already cover it (calendar events and their alerts, planning, the JSCalendar values moving into fs-types); the clock module extends them and builds nothing twice.
+- [ ] Kinds as sheets on the object layer: Alarm (extends the shared alert/event), Timer, Stopwatch; one Clock module, every action a workflow. WorldClock is built (label, zone as text parsed into the zone type); a shared `ClockSet` collection (+ `clock.set`) waits for the Collection kind and a set that must be shared beyond a profile's audience.
 - [ ] Components (fs-kernel-components, one component per value kind): analog clock and digital clock showing a time value in a zone; owner is the components lane, listed there.
 - [ ] Alarm delivery through the notification module (sound, message, snooze); never the module itself.
 - [ ] Time source: the shared Clock port of fs-types (one 'now'), so tests set the time.
+- [ ] Zone basic in the sheet schema (the `zone` field is a text parsed into the fs-types zone at the write until then); settings value of a reference list (`clock.world`) needs the settings module's format (card there).
+- [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = setting `clock.look`) and the DayPart value for weather (computed from a place's point by a module command).

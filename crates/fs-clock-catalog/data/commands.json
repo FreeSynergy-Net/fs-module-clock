@@ -1,0 +1,55 @@
+{
+  "commands": [],
+  "contract": "clock",
+  "contract_version": "0.1.0",
+  "form_source_level": 2,
+  "generated": "by `fs-blueprint commands` from commands.toml: do not edit",
+  "kinds": [
+    {
+      "extends": [],
+      "fields": [
+        {
+          "basic": "text",
+          "label": "clock.label",
+          "name": "label",
+          "required": true
+        },
+        {
+          "basic": "text",
+          "label": "clock.zone",
+          "name": "zone",
+          "required": true
+        }
+      ],
+      "kind": "world-clocks",
+      "label": "clock.world-clock",
+      "names": "label",
+      "object": "WorldClock",
+      "sets": [
+        {
+          "set": "records",
+          "version": 1
+        },
+        {
+          "set": "records.trash",
+          "version": 1
+        }
+      ],
+      "standard": "clock",
+      "words": [
+        {
+          "ask": "clock.ask.delete",
+          "expect": "required",
+          "human_only": true,
+          "word": "delete"
+        }
+      ]
+    }
+  ],
+  "module": "clock",
+  "provides": [
+    "clock"
+  ],
+  "scope": "own-contract",
+  "version": "0.1.0"
+}

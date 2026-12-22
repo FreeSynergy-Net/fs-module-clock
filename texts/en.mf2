@@ -1,0 +1,9 @@
+# Words of the clock module (Unicode MessageFormat 2). One entry per label of the sheet and of the settings. German file: card (helper translation).
+clock.world-clock = World clock
+clock.label = Name
+clock.zone = Time zone
+clock.ask.delete = Delete this clock? It goes to the trash.
+clock.setting.world = World clocks
+clock.setting.world.about = The clocks shown, in order. A team template can add more.
+clock.setting.look = Look of the clock
+clock.setting.look.about = Digits or analog. An unknown look shows digits.

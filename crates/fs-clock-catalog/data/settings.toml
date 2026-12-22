@@ -1,0 +1,21 @@
+version = "0.1"
+
+# Which clocks a person sees: an ordered list of WorldClock references, held in the active settings profile (a team template comes through the
+# profile parent). The settings module checks that every reference points to a WorldClock its holder sees. (Format of a reference-list value: card at the settings module.)
+[[setting]]
+owner = "fs.clock"
+key = "clock.world"
+label = "clock.setting.world"
+about = "clock.setting.world.about"
+schema = { type = "array", items = { type = "string", format = "reference", target = "WorldClock" }, default = [] }
+group = "clock"
+
+# The look of the clock: a NAME of a look in the clock look registry (digits, analog; a third is a new look object). An unknown name shows digits.
+[[setting]]
+owner = "fs.clock"
+key = "clock.look"
+label = "clock.setting.look"
+about = "clock.setting.look.about"
+enum-from = "words:clock-look"
+schema = { type = "string", default = "digits" }
+group = "clock"
