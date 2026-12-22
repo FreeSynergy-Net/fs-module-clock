@@ -19,7 +19,6 @@ fn the_catalog_is_the_generated_one_and_names_the_kind() {
 }
 
 #[test]
-fn the_settings_name_both_keys() {
+fn the_settings_name_the_world_key() {
     assert!(fs_clock_catalog::SETTINGS.contains("key = \"clock.world\""));
-    assert!(fs_clock_catalog::SETTINGS.contains("key = \"clock.look\""));
 }

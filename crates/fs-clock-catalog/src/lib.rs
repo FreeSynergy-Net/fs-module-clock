@@ -10,5 +10,5 @@
 /// The generated catalog of the module (JSON text): a byte-equal copy of `catalog/commands.json`, so the crate can be packaged.
 pub const CATALOG: &str = include_str!("../data/commands.json");
 
-/// The settings keys of the module (TOML text): `clock.world` and `clock.look`.
+/// The settings keys of the module (TOML text): `clock.world` (the look of the clock is a setting of the clock component, not of the module).
 pub const SETTINGS: &str = include_str!("../data/settings.toml");

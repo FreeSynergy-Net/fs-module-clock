@@ -6,6 +6,6 @@
 - [ ] Alarm delivery through the notification module (sound, message, snooze); never the module itself.
 - [ ] Time source: the shared Clock port of fs-types (one 'now'), so tests set the time.
 - [ ] Zone basic in the sheet schema (the `zone` field is stored as text and NOT checked until then: the parse into the fs-types zone at the write is the card; an unknown zone is accepted today); settings value of a reference list (`clock.world`) needs the settings module's format (card there).
-- [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = setting `clock.look`) and its optional `DayPart` input (a shared value of fs-types, closed set day, civil twilight, night; computed by `place.day-part` of fs-module-place from C10; the clock never computes it; proposal of C10 22.12., advisor answer pending).
+- [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = component setting `fs.clock.look`) and its optional `DayPart` input (the shared `fs_types::DayPart`, in fs-types 0.2.2; computed by `place.day-part` of fs-module-place from C10; the clock never computes it).
 - [ ] The settings module checks the `clock.world` references with `sees` before profiles are shared (advisor card).
 - [ ] Before the module is served (and before any tag): the zone is checked at the write (an unparsed zone can be stored today).
