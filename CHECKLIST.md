@@ -6,4 +6,4 @@
 - [ ] Alarm delivery through the notification module (sound, message, snooze); never the module itself.
 - [ ] Time source: the shared Clock port of fs-types (one 'now'), so tests set the time.
 - [ ] Zone basic in the sheet schema (the `zone` field is a text parsed into the fs-types zone at the write until then); settings value of a reference list (`clock.world`) needs the settings module's format (card there).
-- [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = setting `clock.look`) and the DayPart value for weather (computed from a place's point by a module command).
+- [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = setting `clock.look`) and its optional `DayPart` input (a shared value of fs-types, closed set day, civil twilight, night; computed by `place.day-part` of fs-module-place from C10; the clock never computes it; proposal of C10 22.12., advisor answer pending).
