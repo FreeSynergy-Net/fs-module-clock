@@ -1,0 +1,9 @@
+# Wörter des Uhren-Moduls (Unicode MessageFormat 2). Ein Eintrag je Bezeichner des Blatts und der Einstellungen. Deutsche Datei: Übersetzung, später gegenlesen.
+clock.world-clock = Weltuhr
+clock.label = Name
+clock.zone = Zeitzone
+clock.ask.delete = Diese Uhr löschen? Sie wird in den Papierkorb verschoben.
+clock.setting.world = Weltuhren
+clock.setting.world.about = Die angezeigten Uhren, in Reihenfolge. Eine Team-Vorlage kann weitere ergänzen.
+clock.setting.look = Aussehen der Uhr
+clock.setting.look.about = Ziffern oder analog. Ein unbekanntes Aussehen zeigt Ziffern.

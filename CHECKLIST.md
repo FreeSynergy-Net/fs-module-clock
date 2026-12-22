@@ -9,3 +9,5 @@
 - [ ] The clock component (`fs-components-clock`, one crate, two looks `digits` and `analog` behind `ClockLook`, look = component setting `fs.clock.look`) and its optional `DayPart` input (the shared `fs_types::DayPart`, in fs-types 0.2.2; computed by `place.day-part` of fs-module-place from C10; the clock never computes it).
 - [ ] The settings module checks the `clock.world` references with `sees` before profiles are shared (advisor card).
 - [ ] Before the module is served (and before any tag): the zone is checked at the write (an unparsed zone can be stored today).
+
+- [ ] fs-settings: a list-of-references setting kind (`clock.world`, the clocks a person sees); then declare it in `catalog/settings.toml` (today an empty list, the schema list has no reference kind). Card for the settings owner.
