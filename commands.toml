@@ -16,6 +16,7 @@ commands = []
 
 [[kinds]]
 kind = "world-clocks"
+ai_access = "no"
 object = "WorldClock"
 names = "label"
 label = "clock.world-clock"
