@@ -2,6 +2,14 @@
 <component type="addon">
   <id>net.freesynergy.clock</id>
   <name>fs-module-clock</name>
+  <summary>The clock module: world clocks as one object kind</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <description>
+    <p>The clock module: world clocks as one object kind</p>
+    <p>Offers: the object kind WorldClock (label and time zone) and the setting clock.world; the clock look is a setting of the clock component.</p>
+    <p>Needs: the object host (fs-module-host) and the settings module; the clock face itself comes from the clock component.</p>
+  </description>
   <releases>
     <release version="0.1.0"/>
   </releases>
