@@ -12,6 +12,10 @@ scope = "own-contract"
 form_source_level = 2
 provides = ["clock"]
 commands = []
+# The host that serves this sheet (becomes `Requires: fs-object-host >= 0.4` in the package and is carried into the generated commands.json).
+host = ">= 0.4"
+# The rights rule of the whole sheet (the host refuses a sheet with none): a clock belongs to its owner alone.
+rights = "owner-only"
 
 [[kinds]]
 kind = "world-clocks"
