@@ -4,8 +4,7 @@
 #   extends = ["Object", "Writable", "Trashable", "Searchable", "Observable"]; Versioned/Cloneable only when a need shows.
 # NOT here: the list of the clocks a person sees = the settings key `clock.world` (ordered WorldClock references in the active settings profile,
 # data/settings.toml); a shared `ClockSet` collection waits for the Collection kind (card); the look = a setting of the clock COMPONENT (`fs.clock.look`, ChoiceSetting in fs-components-clock);
-# alarm/timer/stopwatch (cards). `zone` is stored as TEXT and is NOT checked yet: the parse into the fs-types Zone at the write (unknown zone refused; zone source
-# fs-kernel-types-time-zone) needs a zone basic in the sheet schema or a rule (card).
+# alarm/timer/stopwatch (cards). `zone` has the sheet basic `timeZone` (an IANA name, type TimeZoneName of fs-kernel-types); that the host REFUSES an unknown zone at the write is the host's job and is not proven by a kit row here yet (card at the host).
 module = "clock"
 contract = "clock"
 contract_version = "0.1.0"
@@ -26,5 +25,5 @@ words = [
 ]
 field = [
   { name = "label", basic = "text", required = true, label = "clock.label" },
-  { name = "zone", basic = "text", required = true, label = "clock.zone" },
+  { name = "zone", basic = "timeZone", required = true, label = "clock.zone" },
 ]
