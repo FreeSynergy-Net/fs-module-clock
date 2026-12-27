@@ -27,11 +27,11 @@ pub const VIEW_STYLE: &str = "time-style";
 pub const SOURCES: &[Source] = &[
     Source {
         language: "en",
-        text: include_str!("../../../texts/en.mf2"),
+        text: include_str!("../../../sheet/texts/en.mf2"),
     },
     Source {
         language: "de",
-        text: include_str!("../../../texts/de.mf2"),
+        text: include_str!("../../../sheet/texts/de.mf2"),
     },
 ];
 
