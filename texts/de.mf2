@@ -7,3 +7,5 @@ clock.setting.world = Weltuhren
 clock.setting.world.about = Die angezeigten Uhren, in Reihenfolge. Eine Team-Vorlage kann weitere ergänzen.
 clock.setting.look = Aussehen der Uhr
 clock.setting.look.about = Ziffern oder analog. Ein unbekanntes Aussehen zeigt Ziffern.
+clock.title = Uhr
+clock.date = Es ist {$time} Uhr am {$day}
