@@ -4,6 +4,7 @@ Version = tag.
 
 ## 0.1.0
 
+- Repin (written with AI help, Claude Sonnet 5.5): `fs-core-registry` and `fs-core-value` 0.4.0 (the stack of the patch-by-sha CI); the compositor 0.1.0 crates, `fs-core-engine-*` 0.1.0, `fs-core-object-text(-icu)` 0.9.0 and `fs-object-language-tag` 0.1.0 stay. `.fs/ci-patch.toml` names the pushed shas of the crates that are not in the registry index yet. No tracked `Cargo.lock`. The `Views` port of the compositor kept `text` and gained a default `language`; this crate does not answer `language` yet (card).
 - Window (written with AI help, Claude Sonnet 5.5): the crate `crates/fs-module-clock-window` (not published yet) holds `LanguageClockViews`, the compositor's `Views` port answered from the person's language object (`LanguageWindow` + `Follower`): one language change shows in the next draw, the shown time stays, a window that heard nothing or lost its owner shows English. The words `clock.title` and `clock.date` are in `texts/en.mf2` and `texts/de.mf2` (the crate reads those files). Rows w1-w5 in the crate's tests. The module is no longer data-only but hybrid: the sheet (`commands.toml`, `metainfo.xml`, `texts/`, `catalog/`) moved to `sheet/`, the Cargo workspace is at the root (the commands gate checks `sheet/commands.toml` of a hybrid repo; with the sheet at the root beside a root `Cargo.toml` it says `catalog/commands.json is missing`).
 
 Working version, only lightly tested, may change.
