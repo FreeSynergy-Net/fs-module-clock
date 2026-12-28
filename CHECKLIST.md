@@ -16,4 +16,5 @@
 - [ ] The clock's `time-now` text takes its time and day as already formatted strings from the clock's own view (`set_instant`); the formatting through the person's language (date names) is a later row with the object-text date names.
 - [ ] The repin is read, not built: nothing was compiled with the 0.4.0 registry crates (`live::{Applied, Owner, Update, Revision}` read only in the 0.3.0 copy). The first run of the patch-by-sha CI is the check. Open: `LanguageClockViews` can answer the new `Views::language` (the language of the window's person) so the compositor draws its own texts in it; today only the view texts follow the language.
 - [ ] `.gitignore` lists `Cargo.lock`: drop that line when the land head tracks the lock (the lock is committed and `--locked` runs in CI once the registry index has the stack; until then the patch-by-sha CI makes its own).
-- [ ] The style word of the time text is the text `clock.time-style` today (the same word in `en` and `de`, a style is no translation); it becomes a setting of the clock component (`fs.clock.look` family) once the window reads settings.
+
+- [ ] The host that builds `LanguageClockViews` reads the setting `module.clock.time-style` through fs-settings (the person's profile over the default of the sheet row) and hands the resolved style in; until a host does, tests and callers pass `"mono"` themselves.

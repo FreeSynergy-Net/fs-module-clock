@@ -135,9 +135,14 @@ fn rig(max_silence_ms: Option<u64>) -> Rig {
     let draw = RecordingDraw::new(engine.clone(), blocks);
     let ms = Arc::new(AtomicU64::new(0));
     let reader = Arc::clone(&ms);
-    let views = Arc::new(LanguageClockViews::new(me(), max_silence_ms, move || {
-        reader.load(Ordering::SeqCst)
-    }));
+    // the test is the host: it hands in the resolved setting `module.clock.time-style` (the default of the sheet row)
+    let style = "mono".to_owned();
+    let views = Arc::new(LanguageClockViews::new(
+        me(),
+        max_silence_ms,
+        style,
+        move || reader.load(Ordering::SeqCst),
+    ));
     views.set_instant(Instant {
         time: "12:30".into(),
         day: "27.12.".into(),

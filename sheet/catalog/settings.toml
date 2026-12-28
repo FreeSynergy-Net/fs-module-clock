@@ -1,2 +1,11 @@
 version = "0.1"
-setting = []
+
+[[setting]]
+owner = "module.clock"
+key = "module.clock.time-style"
+group = "view"
+
+[setting.schema]
+type = "string"
+enum = ["mono"]
+default = "mono"

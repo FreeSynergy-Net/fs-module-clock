@@ -20,7 +20,8 @@ pub const VIEW_TITLE: &str = "clock-title";
 /// The view that shows the line with the instant.
 pub const VIEW_TIME: &str = "time-now";
 /// The view that shows the style of the time text. Like the other view names it is the name the clock description binds to a slot; the
-/// style word it answers is data (the text `clock.time-style` of the module's texts), not a literal of the code.
+/// style word it answers is the setting `module.clock.time-style` (its default is the row in `sheet/catalog/settings.toml`), resolved by
+/// the host and handed to [`LanguageClockViews::new`]: the crate holds no style word and reads no settings file.
 pub const VIEW_STYLE: &str = "time-style";
 
 /// The texts of the clock in the languages the module ships: the files `texts/en.mf2` and `texts/de.mf2` of the module, read at build time
@@ -51,14 +52,18 @@ pub struct LanguageClockViews {
     follower: Follower<Mf2Texts>,
     now_ms: Box<dyn Fn() -> u64 + Send + Sync>,
     instant: Arc<Mutex<Instant>>,
+    style: String,
 }
 
 impl LanguageClockViews {
     /// A window that follows the language object served by `owner` (the verified identity of the object host that holds the person's
     /// `me` object); `now_ms` is the monotonic clock the live view asks; `max_silence_ms` is the bound of the host, none for never.
+    /// `style` is the style of the time text: the host resolves the setting `module.clock.time-style` (the default is the row of the
+    /// sheet) and hands it in; the view `time-style` answers it.
     pub fn new(
         owner: Owner,
         max_silence_ms: Option<u64>,
+        style: String,
         now_ms: impl Fn() -> u64 + Send + Sync + 'static,
     ) -> Self {
         Self {
@@ -66,6 +71,7 @@ impl LanguageClockViews {
             follower: Follower::new(|language: &Language| Mf2Texts::new(SOURCES, language)),
             now_ms: Box::new(now_ms),
             instant: Arc::new(Mutex::new(Instant::default())),
+            style,
         }
     }
 
@@ -103,7 +109,7 @@ impl Views for LanguageClockViews {
                     .text("day", &instant.day);
                 Some(say("clock.date", &args))
             }
-            VIEW_STYLE => Some(say("clock.time-style", &Args::new())),
+            VIEW_STYLE => Some(self.style.clone()),
             _ => None,
         }
     }

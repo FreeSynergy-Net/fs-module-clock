@@ -9,4 +9,4 @@ clock.setting.look = Aussehen der Uhr
 clock.setting.look.about = Ziffern oder analog. Ein unbekanntes Aussehen zeigt Ziffern.
 clock.title = Uhr
 clock.date = Es ist {$time} Uhr am {$day}
-clock.time-style = mono
+setting-label-module.clock.time-style = Zeitdarstellung
