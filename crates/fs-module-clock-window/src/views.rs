@@ -1,4 +1,4 @@
-//! The views of the clock window: `LanguageClockViews` answers the compositor's pull port `Views` from C12's `LanguageWindow` and `Follower`
+//! The views of the clock window: `LanguageClockViews` answers the compositor's pull port `Views` from the `LanguageWindow` of `fs-core-object-text` and `Follower`
 //! (the texts follow the person's language object), and `Instant` is the time and day the window shows, an argument of the texts and never
 //! part of them.
 //!
