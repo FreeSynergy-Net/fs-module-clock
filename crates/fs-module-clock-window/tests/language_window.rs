@@ -6,13 +6,13 @@
 //!
 //! Written with AI help (Claude Sonnet 5.5).
 
-use fs_core_compositor::compose::ComposeSettings;
-use fs_core_compositor::description::{KnownBlocks, ReadLimits, read_description};
-use fs_core_compositor::windows::{Compositor, CompositorLimits, Connection, Parts, PortSet};
-use fs_core_compositor_contract::{
+use fs_compositor::compose::ComposeSettings;
+use fs_compositor::description::{KnownBlocks, ReadLimits, read_description};
+use fs_compositor::windows::{Compositor, CompositorLimits, Connection, Parts, PortSet};
+use fs_compositor_contract::{
     ActorRef, Engine, FrontendRef, LookRef, OpenWindow, Size, SizeCeiling, Target,
 };
-use fs_core_compositor_kit::{
+use fs_compositor_kit::{
     FakeActionSink, FakeClock, FakeDescriptionSource, FakeDoor, FakeModuleLink, FakeNonceSource,
     RecordingDraw, SharedLink,
 };
@@ -85,11 +85,11 @@ type Ports = PortSet<
 /// The window's views are shared with the test so it can feed the owner's updates while the compositor holds them.
 struct Shared(Arc<LanguageClockViews>);
 
-impl fs_core_compositor::windows::Views for Shared {
+impl fs_compositor::windows::Views for Shared {
     fn text(
         &self,
-        caller: &fs_core_compositor_sources::Caller,
-        view: &fs_core_compositor::description::Name,
+        caller: &fs_compositor_sources::Caller,
+        view: &fs_compositor::description::Name,
     ) -> Option<String> {
         self.0.text(caller, view)
     }

@@ -6,9 +6,9 @@
 //!
 //! Written with AI help (Claude Sonnet 5.5).
 
-use fs_core_compositor::description::Name;
-use fs_core_compositor::windows::Views;
-use fs_core_compositor_sources::Caller;
+use fs_compositor::description::Name;
+use fs_compositor::windows::Views;
+use fs_compositor_sources::Caller;
 use fs_core_object_text::{Args, Follower, LanguageChoice, LanguageWindow, TextId, Words};
 use fs_core_object_text_icu::{Mf2Texts, Source};
 use fs_core_registry::live::{Applied, Owner, Update};
