@@ -1,4 +1,5 @@
-# Release caller of a sheet module (module data mode): no binaries, noarch package built from commands.toml.
+# Release caller of a sheet module (module data mode): no binaries, noarch package built from sheet/commands.toml (hybrid layout: the Cargo
+# workspace with crates/fs-module-clock-window is at the root, the sheet is in sheet/).
 # Every tag vX.Y.Z creates a GitHub Pre-release whose notes are the section `## X.Y.Z` (or `## <name> X.Y.Z`) of CHANGELOG.md.
 # The run fails (before anything is created) unless tag = the first `<release version>` of metainfo.xml = the first CHANGELOG heading with a non-empty section.
 # Pin to a full commit SHA of a reviewed state of fs-release (NOT @main); the SHA must contain library mode (bundle 0.0.8 or later).
@@ -22,7 +23,7 @@ jobs:
       packages: write
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@07eef3e2883abc94a9e9ce7e892827115413bd14
     with:
-      kind: module                   # a sheet module: root commands.toml + metainfo.xml, no Cargo, no binaries (module data mode)
+      kind: module                   # a sheet module in the hybrid layout: root Cargo workspace (crates/fs-module-clock-window), the sheet in sheet/ (commands.toml + metainfo.xml); no binaries (module data mode)
       # binaries stays EMPTY
       macos: false
       windows-targets: "x86_64"

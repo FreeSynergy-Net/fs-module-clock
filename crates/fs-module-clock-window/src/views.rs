@@ -19,7 +19,8 @@ use std::sync::{Arc, Mutex, PoisonError};
 pub const VIEW_TITLE: &str = "clock-title";
 /// The view that shows the line with the instant.
 pub const VIEW_TIME: &str = "time-now";
-/// The view that shows the style of the time text.
+/// The view that shows the style of the time text. Like the other view names it is the name the clock description binds to a slot; the
+/// style word it answers is data (the text `clock.time-style` of the module's texts), not a literal of the code.
 pub const VIEW_STYLE: &str = "time-style";
 
 /// The texts of the clock in the languages the module ships: the files `texts/en.mf2` and `texts/de.mf2` of the module, read at build time
@@ -102,7 +103,7 @@ impl Views for LanguageClockViews {
                     .text("day", &instant.day);
                 Some(say("clock.date", &args))
             }
-            VIEW_STYLE => Some("mono".to_owned()),
+            VIEW_STYLE => Some(say("clock.time-style", &Args::new())),
             _ => None,
         }
     }

@@ -9,3 +9,4 @@ clock.setting.look = Look of the clock
 clock.setting.look.about = Digits or analog. An unknown look shows digits.
 clock.title = Clock
 clock.date = It is {$time} on {$day}
+clock.time-style = mono
