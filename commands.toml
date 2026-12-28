@@ -44,7 +44,6 @@ member-of = "WorldClockProfile"
 parent = "profile"
 name-role = "label"
 order-role = "rank"
-compare-key = "case"
 unique-in-parent = ["label"]
 sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
 words = [
