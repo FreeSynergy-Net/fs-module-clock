@@ -1,4 +1,4 @@
-//! A clock window that follows the person's language object: the compositor's pull port `Views` answered from C12's `LanguageWindow` and
+//! A clock window that follows the person's language object: the compositor's pull port `Views` answered from the `LanguageWindow` of `fs-core-object-text` and
 //! `Follower`. The compositor asks again on every draw, so one language change from the owner shows in the next draw (no push, no timer
 //! here). The instant (time, day) is an argument of the texts, never part of them, so a language change leaves it as it is.
 //!

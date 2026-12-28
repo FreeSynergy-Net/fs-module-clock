@@ -1,4 +1,4 @@
-//! Rows of the language-following clock window (S card, C12 rows cl1-cl3 on the window side): the real compositor draws the clock description
+//! Rows of the language-following clock window (rows cl1-cl3 of the language-object card, window side): the real compositor draws the clock description
 //! through the fakes of the kits; the views are `LanguageClockViews`. One change from the owner shows in the next draw, the instant stays,
 //! a window that heard nothing shows English (not a language it never had), and a window that missed an update says so by showing English.
 //!
