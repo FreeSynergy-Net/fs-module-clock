@@ -6,7 +6,6 @@
 //!
 //! Written with AI help (Claude Sonnet 5.5).
 
-use fs_module_clock_window::{Instant, LanguageClockViews};
 use fs_core_compositor::compose::ComposeSettings;
 use fs_core_compositor::description::{KnownBlocks, ReadLimits, read_description};
 use fs_core_compositor::windows::{Compositor, CompositorLimits, Connection, Parts, PortSet};
@@ -22,6 +21,7 @@ use fs_core_engine_kit::FakeEngineDraw;
 use fs_core_object_text::{LanguageChoice, LanguageOwner};
 use fs_core_registry::live::{Applied, Owner, Revision};
 use fs_core_value::{PartyKind, PersonRef, Reference};
+use fs_module_clock_window::{Instant, LanguageClockViews};
 use fs_object_language_tag::Language;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -153,7 +153,11 @@ fn rig(max_silence_ms: Option<u64>) -> Rig {
         views: Shared(Arc::clone(&views)),
     };
     Rig {
-        compositor: Compositor::new(parts, CompositorLimits::standard(), ComposeSettings::standard()),
+        compositor: Compositor::new(
+            parts,
+            CompositorLimits::standard(),
+            ComposeSettings::standard(),
+        ),
         engine,
         views,
         ms,
@@ -167,7 +171,12 @@ fn draw(rig: &Rig) -> (String, String) {
     target.frontend = Some(FrontendRef(reference("urn:fs:frontend:clock:1")));
     view.render(target, size, LookRef(reference("urn:fs:look:default")))
         .unwrap();
-    let scene = rig.engine.drawn().last().cloned().expect("a scene was drawn");
+    let scene = rig
+        .engine
+        .drawn()
+        .last()
+        .cloned()
+        .expect("a scene was drawn");
     let text = SlotName::parse("text").unwrap();
     let of = |index: usize| match scene.root.children[index]
         .slots
@@ -200,9 +209,15 @@ fn w1_one_language_change_shows_in_the_next_draw_and_the_instant_stays() {
     assert_eq!(rig.views.apply(&me(), owner.snapshot()), Applied::Accepted);
     assert_eq!(draw(&rig), ("Clock".into(), "It is 12:30 on 27.12.".into()));
     rig.ms.store(5, Ordering::SeqCst);
-    let update = owner.change(choice("de"), Revision(2)).unwrap().expect("new");
+    let update = owner
+        .change(choice("de"), Revision(2))
+        .unwrap()
+        .expect("new");
     assert_eq!(rig.views.apply(&me(), update), Applied::Accepted);
-    assert_eq!(draw(&rig), ("Uhr".into(), "Es ist 12:30 Uhr am 27.12.".into()));
+    assert_eq!(
+        draw(&rig),
+        ("Uhr".into(), "Es ist 12:30 Uhr am 27.12.".into())
+    );
 }
 
 /// W-2: a window that heard nothing shows English (the refusal is named by the live view), and asks for a snapshot; after the snapshot it is
@@ -240,7 +255,10 @@ fn w4_a_message_of_another_sender_changes_nothing() {
     open(&rig);
     let mut owner = LanguageOwner::new(choice("en"), Revision(1));
     rig.views.apply(&me(), owner.snapshot());
-    let update = owner.change(choice("de"), Revision(2)).unwrap().expect("new");
+    let update = owner
+        .change(choice("de"), Revision(2))
+        .unwrap()
+        .expect("new");
     let stranger = Owner::new("somebody-else");
     assert_ne!(rig.views.apply(&stranger, update), Applied::Accepted);
     assert_eq!(draw(&rig).0, "Clock");
