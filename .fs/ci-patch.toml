@@ -1,0 +1,23 @@
+# The patch file of the patch-by-sha CI of fs-module-clock: the crates that are not in the registry index yet, by pushed shas.
+[registries.freesynergy]
+index = "https://github.com/FreeSynergy-Net/fs-crates"
+
+[patch.freesynergy]
+fs-core-value = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-code = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-registry = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-time = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-command = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
+fs-core-engine-contract = { git = "https://github.com/FreeSynergy-Net/fs-core-engine", rev = "df08d01076b07d9bae7989bc92b937cb6e80f85c" }
+fs-core-engine-kit = { git = "https://github.com/FreeSynergy-Net/fs-core-engine", rev = "df08d01076b07d9bae7989bc92b937cb6e80f85c" }
+fs-core-format-shortcut = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "c2e364c640c339160420ed1d1ba1347993962ff5" }
+fs-core-format-toml = { git = "https://github.com/FreeSynergy-Net/fs-core-format", rev = "ea6e5d3e0df529cb744115d83204e9fc3f1d36a5" }
+fs-core-door-keys = { git = "https://github.com/FreeSynergy-Net/fs-core-door", rev = "e880609da76337a6ebc7a786e030cbd4261d2a12" }
+fs-core-compositor = { git = "https://github.com/FreeSynergy-Net/fs-core-compositor", rev = "0968be4f6d5bab4880118623ac56d09a613435e5" }
+fs-core-compositor-sources = { git = "https://github.com/FreeSynergy-Net/fs-core-compositor", rev = "0968be4f6d5bab4880118623ac56d09a613435e5" }
+fs-core-compositor-contract = { git = "https://github.com/FreeSynergy-Net/fs-core-compositor", rev = "0968be4f6d5bab4880118623ac56d09a613435e5" }
+fs-core-compositor-kit = { git = "https://github.com/FreeSynergy-Net/fs-core-compositor", rev = "0968be4f6d5bab4880118623ac56d09a613435e5" }
+fs-core-object-text = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "8fd5d9542f95643f834a3f670a3249c485d4c15b" }
+fs-core-object-text-icu = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "8fd5d9542f95643f834a3f670a3249c485d4c15b" }
+fs-object = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "8fd5d9542f95643f834a3f670a3249c485d4c15b" }
+fs-object-language-tag = { git = "https://github.com/FreeSynergy-Net/fs-object-language-tag", rev = "2cc85c6bb946c27a2e6cbf3b6485195e7a1d4946" }
