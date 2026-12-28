@@ -29,6 +29,8 @@ words = [
 ]
 field = [
   { name = "label", basic = "text", required = true, label = "clock.profile.label" },
+  # The clocks of the profile, in the order of this list (the position is the order): they are OWNED parts, so trash, restore and purge of the profile take them along. A profile holds at most 48 clocks (the sheet ceiling of owned parts; the host keeps its own floor). Which profile a person sees is the setting `clock.profile` (a reference to a WorldClockProfile, switchable; card in the CHECKLIST: the settings kind of a reference does not exist yet).
+  { name = "clocks", basic = "reference", target = "WorldClock", multiple = true, owned = true, max_parts = 48, label = "clock.profile.clocks" },
 ]
 
 [[kinds]]
@@ -37,14 +39,6 @@ ai_access = "no"
 object = "WorldClock"
 names = "label"
 label = "clock.world-clock"
-# A world clock is a MEMBER of a profile (a named set of zones with labels, one profile per place or team): the profile is its parent,
-# the order inside the profile is `rank`, a label is unique inside one profile. Which profile a person sees is the setting `clock.profile`
-# (a reference to a WorldClockProfile, switchable; card in the CHECKLIST: the settings kind of a reference does not exist yet).
-member-of = "WorldClockProfile"
-parent = "profile"
-name-role = "label"
-order-role = "rank"
-unique-in-parent = ["label"]
 sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
 words = [
   { word = "delete", human_only = true, expect = "required", ask = "clock.ask.delete" },
@@ -52,6 +46,4 @@ words = [
 field = [
   { name = "label", basic = "text", required = true, label = "clock.label" },
   { name = "zone", basic = "timeZone", required = true, label = "clock.zone" },
-  { name = "profile", basic = "reference", target = "WorldClockProfile", required = true, read_only = true, label = "clock.profile" },
-  { name = "rank", basic = "integer", label = "clock.rank" },
 ]
